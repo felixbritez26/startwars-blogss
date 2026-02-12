@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 // Import custom CSS styles for the modal component
 import '../style/DetailModal.css';
@@ -24,6 +24,9 @@ import '../style/DetailModal.css';
  * @param {string} type - Type of item (characters, planets, species, starships, vehicles)
  */
 const DetailModal = ({ isOpen, onClose, item, type }) => {
+  const modalRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const previouslyFocusedRef = useRef(null);
   /**
    * Early return if modal is not open or no item is selected
    * This prevents the component from rendering anything if not needed
@@ -162,9 +165,54 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
   };
 
   /**
-   * Get the detail fields for this item
-   * This is computed once at the top of the render
+   * Focus management and keyboard handling for accessibility
    */
+  useEffect(() => {
+    // When the modal mounts, save previously focused element and focus close button
+    previouslyFocusedRef.current = document.activeElement;
+    // Focus the close button when modal appears
+    setTimeout(() => closeButtonRef.current?.focus(), 0);
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
+
+      if (e.key === 'Tab') {
+        const node = modalRef.current;
+        if (!node) return;
+        const focusable = node.querySelectorAll(
+          'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown, true);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown, true);
+      // restore focus to previous element
+      try { previouslyFocusedRef.current?.focus(); } catch (err) { /* ignore */ }
+    };
+  }, [onClose]);
+
+  // Get the detail fields for this item
+  // This is computed once at the top of the render
   const fields = getDetailFields();
 
   /**
@@ -173,15 +221,23 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
   return (
     // Modal overlay - semi-transparent background that covers the entire screen
     <div className="modal-overlay" onClick={onClose}>
-      
+
       {/* Modal content box - the actual modal dialog */}
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="modal-content"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-desc"
+        ref={modalRef}
+      >
         {/* 
           Close button - × symbol that closes the modal
           stopPropagation() prevents the click from bubbling up to the overlay
           onClick handler calls the onClose prop function
         */}
-        <button className="modal-close" onClick={onClose}>×</button>
+        <button className="modal-close" onClick={onClose} ref={closeButtonRef} aria-label="Close dialog">×</button>
         
         {/* ============================================================== */}
         {/* MODAL BODY - Contains image and information */}
@@ -218,12 +274,12 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
           {/* ========================================================== */}
           {/* INFORMATION SECTION */}
           {/* ========================================================== */}
-          <div className="modal-info">
+          <div className="modal-info" id="modal-desc">
             {/* 
               Item title - the name of the selected item
               Uses large, bold, yellow text for Star Wars aesthetic
             */}
-            <h2>{item.name}</h2>
+            <h2 id="modal-title">{item.name}</h2>
             
             {/* ====================================================== */}
             {/* DETAILS CONTAINER - Shows all item properties */}
