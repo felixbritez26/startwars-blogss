@@ -62,6 +62,9 @@ import '../style/ItemCard.css';
           alt={item.name}
           className="card-image"
           onError={(e) => {
+            // Prevent infinite loop if placeholder also fails
+            if (e.target.dataset.fallback) return;
+            e.target.dataset.fallback = 'true';
             e.target.src = 'https://via.placeholder.com/300x400?text=No+Image';
           }}
         />

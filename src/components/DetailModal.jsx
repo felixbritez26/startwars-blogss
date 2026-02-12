@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 // Import custom CSS styles for the modal component
 import '../style/DetailModal.css';
 
@@ -202,6 +203,9 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
               alt={item.name}
               // Error handler - shows placeholder if image fails to load
               onError={(e) => {
+                // Guard against infinite loops if placeholder fails as well
+                if (e.target.dataset.fallback) return;
+                e.target.dataset.fallback = 'true';
                 e.target.src = 'https://via.placeholder.com/400x500?text=No+Image';
               }}
             />
@@ -251,3 +255,15 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
 
 // Export the component so it can be imported and used in other files
 export default DetailModal;
+
+DetailModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  item: PropTypes.shape({
+    name: PropTypes.string,
+    uid: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    properties: PropTypes.object,
+    url: PropTypes.string
+  }),
+  type: PropTypes.string
+};

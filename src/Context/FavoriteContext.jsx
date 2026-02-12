@@ -13,6 +13,7 @@
 
 // Import React hooks for creating and managing context
 import React, { createContext, useState, useContext } from 'react';
+import PropTypes from 'prop-types';
 
 /**
  * Create the FavoritesContext
@@ -121,3 +122,7 @@ export const FavoritesProvider = ({ children }) => {
 
 // Export the context itself for advanced use cases (optional)
 export default FavoritesContext;
+
+FavoritesProvider.propTypes = {
+  children: PropTypes.node
+};
