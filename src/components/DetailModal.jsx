@@ -27,12 +27,6 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
   const modalRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
-  /**
-   * Early return if modal is not open or no item is selected
-   * This prevents the component from rendering anything if not needed
-   * Returns null (renders nothing) when conditions are not met
-   */
-  if (!isOpen || !item) return null;
 
   /**
    * Get the detail fields to display based on item type
@@ -166,8 +160,10 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
 
   /**
    * Focus management and keyboard handling for accessibility
+   * Hooks must be called unconditionally - effect will bail out early if modal closed
    */
   useEffect(() => {
+    if (!isOpen || !item) return;
     // When the modal mounts, save previously focused element and focus close button
     previouslyFocusedRef.current = document.activeElement;
     // Focus the close button when modal appears
@@ -209,7 +205,7 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
       // restore focus to previous element
       try { previouslyFocusedRef.current?.focus(); } catch (err) { /* ignore */ }
     };
-  }, [onClose]);
+  }, [onClose, isOpen, item]);
 
   // Get the detail fields for this item
   // This is computed once at the top of the render
