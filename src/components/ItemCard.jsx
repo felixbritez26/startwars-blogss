@@ -61,11 +61,15 @@ import '../style/ItemCard.css';
           src={getImageUrl()}
           alt={item.name}
           className="card-image"
+          loading="lazy"
+          width="300"
+          height="400"
           onError={(e) => {
             // Prevent infinite loop if placeholder also fails
             if (e.target.dataset.fallback) return;
             e.target.dataset.fallback = 'true';
-            e.target.src = 'https://via.placeholder.com/300x400?text=No+Image';
+            // Inline SVG placeholder (data URI) avoids network request loops
+            e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='400'><rect width='100%25' height='100%25' fill='%23888'/><text x='50%25' y='50%25' fill='white' font-size='20' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>No%20Image</text></svg>";
           }}
         />
       </div>

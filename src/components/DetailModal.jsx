@@ -201,12 +201,16 @@ const DetailModal = ({ isOpen, onClose, item, type }) => {
               src={getImageUrl()}
               // Alt text for accessibility
               alt={item.name}
+              loading="lazy"
+              width="400"
+              height="500"
               // Error handler - shows placeholder if image fails to load
               onError={(e) => {
                 // Guard against infinite loops if placeholder fails as well
                 if (e.target.dataset.fallback) return;
                 e.target.dataset.fallback = 'true';
-                e.target.src = 'https://via.placeholder.com/400x500?text=No+Image';
+                // Inline SVG placeholder (data URI) avoids network request loops
+                e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500'><rect width='100%25' height='100%25' fill='%23444'/><text x='50%25' y='50%25' fill='white' font-size='24' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>No%20Image</text></svg>";
               }}
             />
           </div>
