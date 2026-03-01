@@ -1,5 +1,21 @@
+/**
+ * Layout.jsx - Application Layout Component
+ * 
+ * This component serves as the main layout wrapper for all pages
+ * It provides the navigation bar and scroll-to-top functionality
+ * for the entire application
+ * 
+ * Component Structure:
+ * ScrollToTop (wrapper)
+ * ├── Navbar (navigation at top)
+ * └── Outlet (page content from router)
+ */
 
+// Import Outlet from React Router - renders the current page content
+// Outlet is where the child routes (like Home) will be rendered
 import { Outlet } from "react-router-dom/dist";
+
+// Import ScrollToTop component - scrolls to top when route changes
 import ScrollToTop from "../components/ScrollToTop";
 
 // Import Navbar component - navigation bar at the top of every page

@@ -13,14 +13,13 @@
 
 // Import React hooks for creating and managing context
 import React, { createContext, useState, useContext } from 'react';
-import PropTypes from 'prop-types';
 
 /**
  * Create the FavoritesContext
  * This is the container that will hold our favorites state and methods
  * Initially undefined - gets populated by the Provider
  */
-const FavoritesContext = createContext(null);
+const FavoritesContext = createContext();
 
 /**
  * Custom Hook: useFavorites
@@ -34,11 +33,9 @@ const FavoritesContext = createContext(null);
  * @returns {Object} Object containing favorites array and management functions
  */
 export const useFavorites = () => {
-  const context = useContext(FavoritesContext);
-  if (!context) {
-    throw new Error('useFavorites must be used within a FavoritesProvider');
-  }
-  return context;
+  // useContext retrieves the current value of the context
+  // Returns the value provided by the nearest FavoritesContext.Provider
+  return useContext(FavoritesContext);
 };
 
 /**
@@ -70,15 +67,10 @@ export const FavoritesProvider = ({ children }) => {
    * @param {Object} item - The item object to add to favorites
    */
   const addFavorite = (item) => {
-    const identifier = item.id || item.uid || item.url || item.name;
-    setFavorites((prev) => {
-      const exists = prev.some(fav => {
-        const favId = fav.id || fav.uid || fav.url || fav.name;
-        return favId && favId === identifier;
-      });
-      if (exists) return prev;
-      return [...prev, { ...item, id: identifier }];
-    });
+    // Spread operator [...favorites] creates a copy of the array
+    // Then adds the new item to the end
+    // setFavorites updates the state with the new array
+    setFavorites([...favorites, item]);
   };
 
   /**
@@ -89,11 +81,10 @@ export const FavoritesProvider = ({ children }) => {
    * @param {Object} item - The item object to remove from favorites
    */
   const removeFavorite = (item) => {
-    const identifier = item.id || item.uid || item.url || item.name;
-    setFavorites((prev) => prev.filter(fav => {
-      const favId = fav.id || fav.uid || fav.url || fav.name;
-      return favId !== identifier;
-    }));
+    // filter() returns a new array with only items where the condition is true
+    // fav.name !== item.name means "keep all items that don't match this name"
+    // This effectively removes the item from the array
+    setFavorites(favorites.filter(fav => fav.name !== item.name));
   };
 
   /**
@@ -122,7 +113,3 @@ export const FavoritesProvider = ({ children }) => {
 
 // Export the context itself for advanced use cases (optional)
 export default FavoritesContext;
-
-FavoritesProvider.propTypes = {
-  children: PropTypes.node
-};

@@ -1,46 +1,60 @@
+/* 
+ * Home Page Styles - All Content Display with Horizontal Scrolling
+ * Shows all items (Characters, Planets, Species, Starships, Vehicles) in one page
+ * Each section uses horizontal scrolling for better UX
+ */
+
+/* === Base Styles === */
 .home {
-    min-height: 100vh;
-    position: relative;
-    font-family: 'Pathway Gothic One', sans-serif;
-    color: white;
+  min-height: 100vh;
+  position: relative;
+  font-family: 'Pathway Gothic One', sans-serif;
+  color: white;
 }
+
+/* === Starfield Animation === */
 .starfield-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
 }
+
+/* === Content Wrapper === */
 .content-wrapper {
-    position: relative;
-    z-index: 1;
-    padding: 2rem;
-    max-width: 1600px;
-    margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
 }
+
+/* === Header Styles === */
 .home-header {
-    margin-bottom: 4rem;
-    animation: fadeIn 1.5s ease-out;
-    text-align: center;
+  margin-bottom: 4rem;
+  animation: fadeIn 1.5s ease-out;
+  text-align: center;
 }
 
 .star-wars-title {
-    font-size: 4.5rem;
-    color: #FFE81F;
-    text-transform: uppercase;
-    letter-spacing: 6px;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 0 20px rgba(255, 232, 31, 0.8);
+  font-size: 4.5rem;
+  color: #FFE81F;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 20px rgba(255, 232, 31, 0.8);
 }
 
 .subtitle {
-    font-size: 1.5rem;
-    color: #aaa;
-    letter-spacing: 3px;
-    font-weight: 300;
+  font-size: 1.5rem;
+  color: #aaa;
+  letter-spacing: 3px;
+  font-weight: 300;
 }
+
 @keyframes fadeIn {
   from { 
     opacity: 0; 
@@ -51,12 +65,14 @@
     transform: translateY(0);
   }
 }
+
 /* === Main Content === */
 .home-main {
   display: flex;
   flex-direction: column;
   gap: 4rem;
 }
+
 /* Loading container */
 .loading-container {
   display: flex;
@@ -65,11 +81,13 @@
   min-height: 50vh;
   font-size: 1.8rem;
 }
+
 /* === Sections === */
 .items-section {
   animation: slideIn 0.8s ease-out forwards;
   opacity: 0;
 }
+
 .items-section:nth-child(1) {
   animation-delay: 0.1s;
 }
@@ -96,40 +114,44 @@
     transform: translateY(0);
   }
 }
+
+/* Section titles */
 .items-section h2 {
-    font-size: 2.5rem;
-    color: var(--section-color);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: 2rem;
-    text-shadow: 0 0 10px rgba(255, 232, 31, 0.5);
-    position: relative;
-    padding-bottom: 1rem;
+  font-size: 2.5rem;
+  color: var(--section-color);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 10px rgba(255, 232, 31, 0.5);
+  position: relative;
+  padding-bottom: 1rem;
 }
+
 /* Underline effect for section titles */
 .items-section h2::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100px;
-    height: 3px;
-    background: linear-gradient(90deg,var(--section-color), transparent);
-    border-radius: 2px;
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--section-color), transparent);
+  border-radius: 2px;
 }
 
 /* === Horizontal Scroll Container === */
 /* This container allows horizontal scrolling with visible scrollbar */
 .items-scroll-container {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: auto;
-    padding: 1rem 0;
-    cursor: grab;
-    /* Show scrollbar */
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: 1rem 0;
+  cursor: grab;
+  /* Show scrollbar */
   scrollbar-width: auto;
 }
-items-scroll-container:active {
+
+.items-scroll-container:active {
   cursor: grabbing;
 }
 
@@ -137,6 +159,7 @@ items-scroll-container:active {
 .items-scroll-container::-webkit-scrollbar {
   height: 10px;
 }
+
 .items-scroll-container::-webkit-scrollbar-track {
   background: rgba(255, 232, 31, 0.1);
   border-radius: 10px;

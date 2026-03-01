@@ -1,35 +1,33 @@
 /* Navbar container - fixed at the top of the page */
 .navbar {
-  background-color: #000000; /* Solid black background */
-  color: white; /* Text color */
-  padding: 10px; /* Internal spacing */
-  display: flex; /* Flexbox layout */
-  justify-content: space-between; /* Space out child elements */
-  align-items: center; /* Vertical centering */
-  position: relative; /* Positioning context for absolute children */
+  background-color: #000000;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
 }
 
 /* Container for navbar contents - handles layout */
 .container {
-  display: flex; /* Flexbox layout */
-  justify-content: space-between; /* Space out logo and other elements */
-  align-items: center; /* Vertical centering */
-  width: 100%; /* Full width of navbar */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 /* Logo image styling */
 .navbar img {
-  width: 300px; /* Fixed width for logo */
-  /* Height is auto to maintain aspect ratio */
+  width: 300px;
 }
 
 /* Decorative image centered in navbar */
 .decorative-image {
-  position: absolute; /* Absolute positioning */
-  left: 50%; /* Center horizontally */
-  transform: translateX(-50%); /* Precise centering */
-  width: 150px; /* Fixed width */
-  /* Height is auto to maintain aspect ratio */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
 }
 
 /* Right section container for favorites */
@@ -39,66 +37,62 @@
   position: relative;
 }
 
-/* Button styling - general button styles */
+/* Button styling */
 .btn {
-  padding: 12px 24px; /* Internal spacing */
-  border: none; /* Remove default border */
-  border-radius: 6px; /* Rounded corners */
-  cursor: pointer; /* Change cursor to pointer */
-  font-size: 0.95rem; /* Text size */
-  font-weight: 900; /* Extra bold text */
-  transition: all 0.3s ease; /* Smooth transitions */
-  text-transform: uppercase; /* Uppercase text */
-  letter-spacing: 1.5px; /* Spacing between letters */
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 900;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
 }
 
 /* Primary button styling */
 .btn-primary {
-  background: linear-gradient(135deg, #FFE81F 0%, #FFC700 100%); /* Yellow gradient */
-  color: #000000; /* Black text */
-  border: 2px solid #FFE81F; /* Yellow border */
-  box-shadow: 0 4px 15px rgba(255, 232, 31, 0.3); /* Yellow glow */
+  background: linear-gradient(135deg, #FFE81F 0%, #FFC700 100%);
+  color: #000000;
+  border: 2px solid #FFE81F;
+  box-shadow: 0 4px 15px rgba(255, 232, 31, 0.3);
 }
 
-/* Primary button hover effect */
 .btn-primary:hover {
-  background: linear-gradient(135deg, #FFC700 0%, #FFE81F 100%); /* Reverse gradient */
-  transform: translateY(-3px); /* Lift up */
-  box-shadow: 0 8px 25px rgba(255, 232, 31, 0.5); /* Enhanced glow */
+  background: linear-gradient(135deg, #FFC700 0%, #FFE81F 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 232, 31, 0.5);
 }
 
-/* Primary button active/clicked state */
 .btn-primary:active {
   transform: translateY(-1px);
   box-shadow: 0 3px 10px rgba(255, 232, 31, 0.3);
 }
 
-/* Dropdown menu - hidden by default */
+/* Dropdown menu */
 .dropdown-menu {
-  display: none; /* Initially hidden */
-  position: absolute; /* Positioned relative to navbar */
-  right: 0; /* Position from right edge */
-  top: 50px; /* Position below navbar */
-  background: rgba(30, 30, 30, 0.95); /* Dark semi-transparent background */
-  backdrop-filter: blur(10px); /* Glassmorphism effect */
-  color: white; /* Text color */
-  padding: 15px; /* Internal spacing */
-  border-radius: 8px; /* Rounded corners */
-  border: 1px solid rgba(255, 232, 31, 0.3); /* Subtle yellow border */
-  z-index: 1000; /* Ensure it appears above other content */
-  min-width: 250px; /* Minimum width for better readability */
-  max-height: 400px; /* Maximum height with scrolling */
-  overflow-y: auto; /* Scrollable if too many favorites */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 232, 31, 0.3);
+  z-index: 1000;
+  min-width: 250px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   animation: slideDown 0.3s ease-out;
 }
 
-/* Dropdown menu when open */
 .dropdown-menu.open {
-  display: block; /* Show when open */
+  display: block;
 }
 
-/* Animation for dropdown appearance */
 @keyframes slideDown {
   from {
     opacity: 0;
@@ -110,78 +104,94 @@
   }
 }
 
-/* Dropdown list styling */
 .dropdown-menu ul {
-  list-style: none; /* Remove bullet points */
-  margin: 0; /* Remove default margin */
-  padding: 0; /* Remove default padding */
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* Dropdown list items */
 .dropdown-menu li {
-  padding: 10px 0; /* Spacing around items */
-  border-bottom: 1px solid rgba(255, 232, 31, 0.1); /* Subtle separator */
-  display: flex; /* Flexbox for alignment */
-  justify-content: space-between; /* Space between name and button */
-  align-items: center; /* Vertical centering */
-  gap: 10px; /* Gap between items */
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 232, 31, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Last item - no border */
 .dropdown-menu li:last-child {
-  border-bottom: none; /* Remove bottom border from last item */
+  border-bottom: none;
 }
 
-/* Links in dropdown */
 .dropdown-menu a {
-  color: #FFE81F; /* Yellow text */
-  text-decoration: none; /* Remove underline */
-  flex-grow: 1; /* Take available space */
-  transition: color 0.2s ease; /* Smooth color change */
-  font-weight: 500; /* Semi-bold text */
+  color: #FFE81F;
+  text-decoration: none;
+  flex-grow: 1;
+  transition: color 0.2s ease;
+  font-weight: 500;
+  white-space: nowrap; /* 🔥 evita que se corte el texto */
 }
 
-/* Links hover effect */
 .dropdown-menu a:hover {
-  color: #FFC700; /* Brighter yellow on hover */
+  color: #FFC700;
 }
 
-/* Remove button styling */
 .remove-btn {
-  background-color: #FF4444; /* Red background */
-  color: white; /* White text */
-  border: none; /* No border */
-  border-radius: 50%; /* Circular button */
-  width: 28px; /* Fixed width */
-  height: 28px; /* Fixed height */
-  padding: 0; /* No padding */
-  cursor: pointer; /* Pointer cursor */
-  display: flex; /* Flexbox for centering */
-  justify-content: center; /* Center horizontally */
-  align-items: center; /* Center vertically */
-  font-weight: bold; /* Bold text */
-  transition: all 0.2s ease; /* Smooth transitions */
-  flex-shrink: 0; /* Don't shrink */
+  background-color: #FF4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
 }
 
-/* Remove button hover */
 .remove-btn:hover {
-  background-color: #FF0000; /* Brighter red */
-  transform: scale(1.15); /* Slightly larger */
+  background-color: #FF0000;
+  transform: scale(1.15);
   box-shadow: 0 4px 12px rgba(255, 0, 0, 0.5);
 }
 
-/* Remove button active */
 .remove-btn:active {
-  transform: scale(0.95); /* Slightly smaller when clicked */
+  transform: scale(0.95);
 }
 
-/* Empty favorites message */
 .empty-favorites {
-  color: #999; /* Gray text */
-  text-align: center; /* Center text */
-  padding: 20px 10px; /* Internal spacing */
-  font-style: italic; /* Italic for emphasis */
-  margin: 0; /* No margin */
+  color: #999;
+  text-align: center;
+  padding: 20px 10px;
+  font-style: italic;
+  margin: 0;
+}
+
+/* ========================================================= */
+/* 🔥 RESPONSIVE FIX (esto es lo único agregado nuevo) */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+  .navbar img {
+    width: 180px; /* logo más chico */
+  }
+
+  .decorative-image {
+    width: 100px;
+  }
+
+  .btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .dropdown-menu {
+    right: 10px;
+    min-width: 200px;
+  }
 }
